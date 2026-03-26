@@ -1,6 +1,8 @@
 LIBDIR := lib
 include $(LIBDIR)/main.mk
 
+all:: xml2rfc-version
+
 $(LIBDIR)/main.mk:
 ifneq (,$(shell grep "path *= *$(LIBDIR)" .gitmodules 2>/dev/null))
 	git submodule sync
@@ -19,3 +21,7 @@ $(drafts_xml): cddl/top/top-autogen.cddl
 cddl/top/top-autogen.cddl: ; $(MAKE) -C cddl check
 
 clean:: ; $(MAKE) -C cddl clean
+
+.PHONY: xml2rfc-version
+xml2rfc-version:
+	@$(xml2rfc) --version
